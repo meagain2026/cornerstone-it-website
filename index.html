@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cornerstone IT Consulting</title>
+  <meta name="description" content="Cornerstone IT Consulting — IT strategy, cloud, security, and managed services." />
+  <style>
+    :root{--brand:#0b5fff;--dark:#0b2540;--muted:#6b7280;--bg:#ffffff;--max-width:1100px;--radius:8px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color-scheme:light}
+    *{box-sizing:border-box} html,body{height:100%} body{margin:0;background:var(--bg);color:var(--dark);line-height:1.5;-webkit-font-smoothing:antialiased}
+    .container{width:90%;max-width:var(--max-width);margin:0 auto;padding:3rem 0}
+    .site-header{border-bottom:1px solid #eef2f7;background:#fff;position:sticky;top:0;z-index:90}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--dark);font-weight:600}
+    .logo{height:40px;width:40px;background:#f1f5f9;border-radius:6px;padding:6px}
+    .nav-toggle{display:none;background:none;border:0;font-size:1.4rem}
+    .main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+    .main-nav a{text-decoration:none;color:var(--muted);padding:.4rem .6rem;border-radius:6px}
+    .hero{background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);padding:4rem 0;text-align:center}
+    .hero h1{font-size:clamp(1.6rem,3vw,2.4rem);margin:.2rem 0}
+    .btn{display:inline-block;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-weight:600;border:0}
+    .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{background:#fff;border:1px solid #eef2f7;padding:1.2rem;border-radius:var(--radius)}
+    .contact-form{max-width:640px}
+    .contact-form label{display:block;margin-bottom:.8rem;color:var(--muted)}
+    .contact-form input,.contact-form textarea{width:100%;padding:.6rem;border-radius:6px;border:1px solid #e6edf3;margin-top:.3rem}
+    .note{color:var(--muted);font-size:.9rem}
+    .site-footer{border-top:1px solid #eef2f7;padding:1.2rem 0;background:#fff}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    .small{color:var(--muted);font-size:.9rem}
+    @media (max-width:800px){.main-nav{display:none}.nav-toggle{display:block}.hero{padding:2.5rem 0}.footer-inner{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Cornerstone IT Consulting</span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Modern IT solutions that scale with your business</h1>
+        <p>Cloud, security, managed services and strategic IT consulting tailored for small and medium businesses.</p>
+        <p><a class="btn" href="#contact">Get a consultation →</a></p>
+      </div>
+    </section>
+
+    <section id="services" class="container services">
+      <h2>Our Services</h2>
+      <div class="grid">
+        <article class="card"><h3>Cloud & Migration</h3><p>Assess, plan and migrate your critical workloads to cloud providers with minimal disruption.</p></article>
+        <article class="card"><h3>Security & Compliance</h3><p>Risk assessments, endpoint protection, and compliance programs to protect your data and reputation.</p></article>
+        <article class="card"><h3>Managed IT</h3><p>Proactive monitoring, patching and support so your team stays productive and systems remain healthy.</p></article>
+      </div>
+    </section>
+
+    <section id="about" class="container about">
+      <h2>About Cornerstone</h2>
+      <p>We partner with organizations to deliver pragmatic, secure and cost-effective IT solutions. Our team brings industry best practices, years of experience, and a focus on measurable outcomes.</p>
+    </section>
+
+    <section id="contact" class="container contact">
+      <h2>Contact Us</h2>
+      <p>Ready to talk? Email <a href="mailto:info@cornerstone-it.example">info@cornerstone-it.example</a> or fill the form below.</p>
+
+      <form id="contact-form" class="contact-form" action="#" method="post" onsubmit="return handleContact(event)">
+        <label>Name<input type="text" name="name" required /></label>
+        <label>Email<input type="email" name="email" required /></label>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+      <p class="note">This form is a static placeholder — wire up to an email service or server to process submissions.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Cornerstone IT Consulting — <a href="#">Privacy</a> · <a href="#">Terms</a></p>
+      <p class="small">Built and maintained by <strong>Cornerstone</strong>.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var navToggle = document.getElementById('nav-toggle'), mainNav = document.getElementById('main-nav');
+      navToggle && navToggle.addEventListener('click', function () {
+        if (!mainNav) return;
+        mainNav.style.display = (mainNav.style.display === 'block') ? '' : 'block';
+      });
+      window.handleContact = function(evt){
+        evt.preventDefault();
+        alert('Thanks — this is a demo contact form. Configure a server or service to handle submissions.');
+        evt.target.reset();
+        return false;
+      };
+    })();
+  </script>
+</body>
+</html>
